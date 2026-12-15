@@ -1,0 +1,96 @@
+@baseUrl = http://localhost:3000/v1/equipments
+
+### 1. ดึงรายการอุปกรณ์ทั้งหมด (ค่าเริ่มต้น: page=1, limit=10)
+GET {{baseUrl}}
+
+### 2. ดึงรายการอุปกรณ์แบบกรองหมวดหมู่และแบ่งหน้า
+GET {{baseUrl}}?category=camera&page=1&limit=2
+
+### 3. [Error 400] Query String ไม่ถูกต้อง (category ไม่อยู่ใน enum และ limit เกิน 50)
+GET {{baseUrl}}?category=phone&page=0&limit=100
+
+### 4. ค้นหาอุปกรณ์ตามชื่อ
+GET {{baseUrl}}/search?q=Sony
+
+### 5. ดึงข้อมูลอุปกรณ์ตาม ID (สำเร็จ)
+GET {{baseUrl}}/1
+
+### 6. [Error 404] ดึงข้อมูลอุปกรณ์ตาม ID (ไม่พบข้อมูล)
+GET {{baseUrl}}/999
+
+### 7. สร้างอุปกรณ์ใหม่ (สำเร็จ + ทดสอบตัดช่องว่างหัวท้ายของ name)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "   Nikon Z8 Mirrorless Camera   ",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 1800,
+  "year": 2568
+}
+
+### 8. สร้างอุปกรณ์ที่กำลังซ่อม (สำเร็จ: status เป็น repair และ pricePerDay เป็น 0)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Lenovo ThinkPad X1 Carbon",
+  "category": "laptop",
+  "status": "repair",
+  "pricePerDay": 0,
+  "year": 2566
+}
+
+### 9. [Error 400] ทดสอบกฎข้ามเขตข้อมูล (.refine): status เป็น repair แต่ pricePerDay ไม่ใช่ 0
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Broken Projector",
+  "category": "projector",
+  "status": "repair",
+  "pricePerDay": 500,
+  "year": 2565
+}
+
+### 10. [Error 400] ทดสอบ Validation ขอบเขตข้อมูล (name ว่างหลัง trim, ราคาเกิน 5000, ปีต่ำกว่า 2550)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "    ",
+  "category": "tablet",
+  "status": "unknown",
+  "pricePerDay": 6500,
+  "year": 2549
+}
+
+### 11. แก้ไขข้อมูลอุปกรณ์ (สำเร็จ)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "pricePerDay": 1100,
+  "status": "borrowed"
+}
+
+### 12. [Error 400] แก้ไข status เป็น repair โดยไม่ปรับ pricePerDay เป็น 0 (รายการ id=1 มีราคาเดิม > 0)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "status": "repair"
+}
+
+### 13. แก้ไข status เป็น repair พร้อมปรับ pricePerDay เป็น 0 (สำเร็จ)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "status": "repair",
+  "pricePerDay": 0
+}
+
+### 14. ลบข้อมูลอุปกรณ์
+DELETE {{baseUrl}}/13

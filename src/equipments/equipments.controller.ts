@@ -8,12 +8,18 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import {
+  CreateEquipmentSchema,
+  EquipmentQuerySchema,
+  UpdateEquipmentSchema,
+} from './equipments.dto.js';
 import type {
   CreateEquipmentDto,
   EquipmentQueryDto,
   UpdateEquipmentDto,
 } from './equipments.dto.js';
 import { EquipmentsService } from './equipments.service.js';
+import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 
 @Controller('v1/equipments')
 export class EquipmentsController {
@@ -25,8 +31,11 @@ export class EquipmentsController {
   }
 
   @Get()
-  findAll(@Query() query: EquipmentQueryDto) {
-    return this.equipmentsService.findAll(query.type, query.status);
+  findAll(
+    @Query(new ZodValidationPipe(EquipmentQuerySchema))
+    query: EquipmentQueryDto,
+  ) {
+    return this.equipmentsService.findAll(query);
   }
 
   @Get(':id')
@@ -35,12 +44,19 @@ export class EquipmentsController {
   }
 
   @Post()
-  create(@Body() dto: CreateEquipmentDto) {
+  create(
+    @Body(new ZodValidationPipe(CreateEquipmentSchema))
+    dto: CreateEquipmentDto,
+  ) {
     return this.equipmentsService.create(dto);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateEquipmentDto) {
+  update(
+    @Param('id') id: string,
+    @Body(new ZodValidationPipe(UpdateEquipmentSchema))
+    dto: UpdateEquipmentDto,
+  ) {
     return this.equipmentsService.update(id, dto);
   }
 

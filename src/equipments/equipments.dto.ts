@@ -1,142 +1,94 @@
-import { BadRequestException } from '@nestjs/common';
+import { z } from 'zod';
 
-export const EQUIPMENT_TYPES = [
+export const EQUIPMENT_CATEGORIES = [
   'camera',
   'laptop',
   'sensor',
   'projector',
 ] as const;
-export type EquipmentType = (typeof EQUIPMENT_TYPES)[number];
+export type EquipmentCategory = (typeof EQUIPMENT_CATEGORIES)[number];
 
 export const EQUIPMENT_STATUSES = ['available', 'borrowed', 'repair'] as const;
 export type EquipmentStatus = (typeof EQUIPMENT_STATUSES)[number];
 
-export interface CreateEquipmentDto {
-  name: string;
-  type: EquipmentType;
-  status: EquipmentStatus;
-  pricePerDay: number;
-  year: number;
-}
+// Schema หลักสำหรับฟิลด์ของอุปกรณ์ (รองรับ Zod v4)
+const BaseEquipmentSchema = z.object({
+  name: z
+    .string({ error: 'กรุณาระบุชื่ออุปกรณ์' })
+    .trim()
+    .min(1, 'name ต้องมีความยาวอย่างน้อย 1 อักขระ')
+    .max(120, 'name ต้องมีความยาวไม่เกิน 120 อักขระ'),
+  category: z.enum(EQUIPMENT_CATEGORIES, {
+    error: `category ต้องเป็นหนึ่งใน: ${EQUIPMENT_CATEGORIES.join(', ')}`,
+  }),
+  status: z.enum(EQUIPMENT_STATUSES, {
+    error: `status ต้องเป็นหนึ่งใน: ${EQUIPMENT_STATUSES.join(', ')}`,
+  }),
+  pricePerDay: z
+    .number({ error: 'pricePerDay ต้องเป็นตัวเลข' })
+    .int('pricePerDay ต้องเป็นจำนวนเต็ม')
+    .min(0, 'pricePerDay ต้องมีค่าตั้งแต่ 0 ขึ้นไป')
+    .max(5000, 'pricePerDay ต้องมีค่าไม่เกิน 5,000'),
+  year: z
+    .number({ error: 'year ต้องเป็นตัวเลข' })
+    .int('year ต้องเป็นจำนวนเต็ม')
+    .min(2550, 'year ต้องมีค่าตั้งแต่ 2550 ขึ้นไป')
+    .max(2569, 'year ต้องมีค่าไม่เกิน 2569'),
+});
 
-export interface UpdateEquipmentDto {
-  name?: string;
-  type?: EquipmentType;
-  status?: EquipmentStatus;
-  pricePerDay?: number;
-  year?: number;
-}
+// 1. Schema สำหรับสร้างข้อมูล (POST) พร้อมกฎข้ามเขตข้อมูล (.refine)
+export const CreateEquipmentSchema = BaseEquipmentSchema.refine(
+  (data) => !(data.status === 'repair' && data.pricePerDay !== 0),
+  {
+    message: 'ค่า pricePerDay ต้องเป็น 0 เท่านั้น',
+    path: ['pricePerDay'],
+  },
+);
+export type CreateEquipmentDto = z.infer<typeof CreateEquipmentSchema>;
 
-export interface EquipmentQueryDto {
-  type?: EquipmentType;
-  status?: EquipmentStatus;
-}
-
-function parseBoundedInt(
-  value: unknown,
-  field: string,
-  min: number,
-  max: number,
-): number {
-  if (value === undefined || value === null || value === '' || typeof value === 'boolean') {
-    throw new BadRequestException(`${field} must be an integer between ${min} and ${max}`);
-  }
-  const num = Number(value);
-  if (!Number.isInteger(num) || num < min || num > max) {
-    throw new BadRequestException(`${field} must be an integer between ${min} and ${max}`);
-  }
-  return num;
-}
-
-export function validateCreateEquipment(body: unknown): CreateEquipmentDto {
-  if (!body || typeof body !== 'object') {
-    throw new BadRequestException('Request body must be an object');
-  }
-  const data = body as Record<string, unknown>;
-
-  if (typeof data.name !== 'string' || data.name.length < 1 || data.name.length > 120) {
-    throw new BadRequestException('name must be a string with length between 1 and 120');
-  }
-
-  if (typeof data.type !== 'string' || !EQUIPMENT_TYPES.includes(data.type as EquipmentType)) {
-    throw new BadRequestException(`type must be one of: ${EQUIPMENT_TYPES.join(', ')}`);
-  }
-
-  if (typeof data.status !== 'string' || !EQUIPMENT_STATUSES.includes(data.status as EquipmentStatus)) {
-    throw new BadRequestException(`status must be one of: ${EQUIPMENT_STATUSES.join(', ')}`);
-  }
-
-  const pricePerDay = parseBoundedInt(data.pricePerDay, 'pricePerDay', 0, 5000);
-  const year = parseBoundedInt(data.year, 'year', 2550, 2569);
-
-  return {
-    name: data.name,
-    type: data.type as EquipmentType,
-    status: data.status as EquipmentStatus,
-    pricePerDay,
-    year,
-  };
-}
-
-export function validateUpdateEquipment(body: unknown): UpdateEquipmentDto {
-  if (!body || typeof body !== 'object') {
-    throw new BadRequestException('Request body must be an object');
-  }
-  const data = body as Record<string, unknown>;
-  const result: UpdateEquipmentDto = {};
-
-  if (data.name !== undefined) {
-    if (typeof data.name !== 'string' || data.name.length < 1 || data.name.length > 120) {
-      throw new BadRequestException('name must be a string with length between 1 and 120');
+// 2. Schema สำหรับแก้ไขข้อมูลบางส่วน (PATCH)
+export const UpdateEquipmentSchema = BaseEquipmentSchema.partial().refine(
+  (data) => {
+    if (data.status === 'repair' && data.pricePerDay !== undefined) {
+      return data.pricePerDay === 0;
     }
-    result.name = data.name;
-  }
+    return true;
+  },
+  {
+    message: "หาก status เป็น 'repair' ค่า pricePerDay ต้องเป็น 0 เท่านั้น",
+    path: ['pricePerDay'],
+  },
+);
+export type UpdateEquipmentDto = z.infer<typeof UpdateEquipmentSchema>;
 
-  if (data.type !== undefined) {
-    if (typeof data.type !== 'string' || !EQUIPMENT_TYPES.includes(data.type as EquipmentType)) {
-      throw new BadRequestException(`type must be one of: ${EQUIPMENT_TYPES.join(', ')}`);
-    }
-    result.type = data.type as EquipmentType;
-  }
+// 3. Schema สำหรับ Query String (GET /v1/equipments)
+const emptyToUndefined = (val: unknown) => (val === '' ? undefined : val);
 
-  if (data.status !== undefined) {
-    if (typeof data.status !== 'string' || !EQUIPMENT_STATUSES.includes(data.status as EquipmentStatus)) {
-      throw new BadRequestException(`status must be one of: ${EQUIPMENT_STATUSES.join(', ')}`);
-    }
-    result.status = data.status as EquipmentStatus;
-  }
-
-  if (data.pricePerDay !== undefined) {
-    result.pricePerDay = parseBoundedInt(data.pricePerDay, 'pricePerDay', 0, 5000);
-  }
-
-  if (data.year !== undefined) {
-    result.year = parseBoundedInt(data.year, 'year', 2550, 2569);
-  }
-
-  return result;
-}
-
-export function validateEquipmentQuery(query: unknown): EquipmentQueryDto {
-  if (!query || typeof query !== 'object') {
-    return {};
-  }
-  const data = query as Record<string, unknown>;
-  const result: EquipmentQueryDto = {};
-
-  if (data.type !== undefined && data.type !== '') {
-    if (typeof data.type !== 'string' || !EQUIPMENT_TYPES.includes(data.type as EquipmentType)) {
-      throw new BadRequestException(`type must be one of: ${EQUIPMENT_TYPES.join(', ')}`);
-    }
-    result.type = data.type as EquipmentType;
-  }
-
-  if (data.status !== undefined && data.status !== '') {
-    if (typeof data.status !== 'string' || !EQUIPMENT_STATUSES.includes(data.status as EquipmentStatus)) {
-      throw new BadRequestException(`status must be one of: ${EQUIPMENT_STATUSES.join(', ')}`);
-    }
-    result.status = data.status as EquipmentStatus;
-  }
-
-  return result;
-}
+export const EquipmentQuerySchema = z.object({
+  category: z.preprocess(
+    emptyToUndefined,
+    z
+      .enum(EQUIPMENT_CATEGORIES, {
+        error: `category ต้องเป็นหนึ่งใน: ${EQUIPMENT_CATEGORIES.join(', ')}`,
+      })
+      .optional(),
+  ),
+  page: z.preprocess(
+    emptyToUndefined,
+    z.coerce
+      .number({ error: 'page ต้องเป็นตัวเลข' })
+      .int('page ต้องเป็นจำนวนเต็ม')
+      .min(1, 'page ต้องมีค่าตั้งแต่ 1 ขึ้นไป')
+      .default(1),
+  ),
+  limit: z.preprocess(
+    emptyToUndefined,
+    z.coerce
+      .number({ error: 'limit ต้องเป็นตัวเลข' })
+      .int('limit ต้องเป็นจำนวนเต็ม')
+      .min(1, 'limit ต้องมีค่าตั้งแต่ 1 ขึ้นไป')
+      .max(50, 'limit ต้องมีค่าไม่เกิน 50')
+      .default(10),
+  ),
+});
+export type EquipmentQueryDto = z.infer<typeof EquipmentQuerySchema>;

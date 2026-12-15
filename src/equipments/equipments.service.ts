@@ -3,60 +3,60 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { INITIAL_EQUIPMENTS } from './equipments.data.js';
 import {
   CreateEquipmentDto,
-  EQUIPMENT_STATUSES,
-  EQUIPMENT_TYPES,
+  EquipmentCategory,
+  EquipmentQueryDto,
   EquipmentStatus,
-  EquipmentType,
   UpdateEquipmentDto,
-  validateCreateEquipment,
-  validateUpdateEquipment,
 } from './equipments.dto.js';
 
 export interface Equipment {
   id: string;
   name: string;
-  type: EquipmentType;
+  category: EquipmentCategory;
   status: EquipmentStatus;
   pricePerDay: number;
   year: number;
 }
 
+export interface PaginatedEquipments {
+  items: Equipment[];
+  meta: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
+
 @Injectable()
 export class EquipmentsService {
-  private equipments: Equipment[] = [];
-  private seq = 1;
+  private equipments: Equipment[] = [...INITIAL_EQUIPMENTS];
+  private seq = INITIAL_EQUIPMENTS.length + 1;
 
-  private assertValidType(type?: string): EquipmentType | undefined {
-    if (type === undefined) return undefined;
-    if (!EQUIPMENT_TYPES.includes(type as EquipmentType)) {
-      throw new BadRequestException(
-        `type ต้องเป็นหนึ่งใน: ${EQUIPMENT_TYPES.join(', ')}`,
-      );
-    }
-    return type as EquipmentType;
-  }
+  findAll(query: EquipmentQueryDto): PaginatedEquipments {
+    const { category, page, limit } = query;
 
-  private assertValidStatus(status?: string): EquipmentStatus | undefined {
-    if (status === undefined) return undefined;
-    if (!EQUIPMENT_STATUSES.includes(status as EquipmentStatus)) {
-      throw new BadRequestException(
-        `status ต้องเป็นหนึ่งใน: ${EQUIPMENT_STATUSES.join(', ')}`,
-      );
-    }
-    return status as EquipmentStatus;
-  }
+    const filtered = category
+      ? this.equipments.filter((item) => item.category === category)
+      : this.equipments;
 
-  findAll(type?: string, status?: string): Equipment[] {
-    const validType = this.assertValidType(type);
-    const validStatus = this.assertValidStatus(status);
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / limit);
+    const start = (page - 1) * limit;
+    const items = filtered.slice(start, start + limit);
 
-    return this.equipments.filter((item) => {
-      if (validType && item.type !== validType) return false;
-      if (validStatus && item.status !== validStatus) return false;
-      return true;
-    });
+    return {
+      items,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages,
+      },
+    };
   }
 
   search(q?: string): Equipment[] {
@@ -78,10 +78,9 @@ export class EquipmentsService {
   }
 
   create(dto: CreateEquipmentDto): Equipment {
-    const validDto = validateCreateEquipment(dto);
     const equipment: Equipment = {
       id: String(this.seq++),
-      ...validDto,
+      ...dto,
     };
     this.equipments.push(equipment);
     return equipment;
@@ -89,11 +88,23 @@ export class EquipmentsService {
 
   update(id: string, dto: UpdateEquipmentDto): Equipment {
     const current = this.findOne(id);
-    const validDto = validateUpdateEquipment(dto);
     const updated: Equipment = {
       ...current,
-      ...validDto,
+      ...dto,
     };
+
+    if (updated.status === 'repair' && updated.pricePerDay !== 0) {
+      throw new BadRequestException({
+        message: 'Validation failed',
+        errors: [
+          {
+            field: 'pricePerDay',
+            message: 'ค่า pricePerDay ต้องเป็น 0 เท่านั้น',
+          },
+        ],
+      });
+    }
+
     this.equipments = this.equipments.map((item) =>
       item.id === id ? updated : item,
     );
