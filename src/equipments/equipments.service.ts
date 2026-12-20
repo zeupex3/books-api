@@ -1,52 +1,35 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { INITIAL_EQUIPMENTS } from './equipments.data.js';
-import {
+
+import { Prisma } from '../generated/prisma/client.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import type {
   CreateEquipmentDto,
-  EquipmentCategory,
   EquipmentQueryDto,
-  EquipmentStatus,
   UpdateEquipmentDto,
 } from './equipments.dto.js';
 
-export interface Equipment {
-  id: string;
-  name: string;
-  category: EquipmentCategory;
-  status: EquipmentStatus;
-  pricePerDay: number;
-  year: number;
-}
-
-export interface PaginatedEquipments {
-  items: Equipment[];
-  meta: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
-}
-
 @Injectable()
 export class EquipmentsService {
-  private equipments: Equipment[] = [...INITIAL_EQUIPMENTS];
-  private seq = INITIAL_EQUIPMENTS.length + 1;
+  constructor(private readonly prisma: PrismaService) {}
 
-  findAll(query: EquipmentQueryDto): PaginatedEquipments {
+  async findAll(query: EquipmentQueryDto) {
     const { category, page, limit } = query;
+    const where: Prisma.EquipmentWhereInput = category ? { category } : {};
 
-    const filtered = category
-      ? this.equipments.filter((item) => item.category === category)
-      : this.equipments;
-
-    const total = filtered.length;
-    const totalPages = Math.ceil(total / limit);
-    const start = (page - 1) * limit;
-    const items = filtered.slice(start, start + limit);
+    const [total, items] = await this.prisma.$transaction([
+      this.prisma.equipment.count({ where }),
+      this.prisma.equipment.findMany({
+        where,
+        orderBy: { id: 'asc' },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+    ]);
 
     return {
       items,
@@ -54,66 +37,98 @@ export class EquipmentsService {
         total,
         page,
         limit,
-        totalPages,
+        totalPages: Math.ceil(total / limit),
       },
     };
   }
 
-  search(q?: string): Equipment[] {
-    const keyword = (q ?? '').trim().toLowerCase();
-    if (!keyword) {
-      return [...this.equipments];
-    }
-    return this.equipments.filter((item) =>
-      item.name.toLowerCase().includes(keyword),
-    );
+  async search(q?: string) {
+    const keyword = (q ?? '').trim();
+    return this.prisma.equipment.findMany({
+      where: keyword
+        ? { name: { contains: keyword, mode: 'insensitive' } }
+        : {},
+      orderBy: { id: 'asc' },
+    });
   }
 
-  findOne(id: string): Equipment {
-    const found = this.equipments.find((item) => item.id === id);
+  async findOne(id: number) {
+    const found = await this.prisma.equipment.findUnique({ where: { id } });
     if (!found) {
       throw new NotFoundException(`ไม่พบอุปกรณ์ id: ${id}`);
     }
     return found;
   }
 
-  create(dto: CreateEquipmentDto): Equipment {
-    const equipment: Equipment = {
-      id: String(this.seq++),
-      ...dto,
-    };
-    this.equipments.push(equipment);
-    return equipment;
+  async create(dto: CreateEquipmentDto) {
+    try {
+      return await this.prisma.equipment.create({ data: dto });
+    } catch (e) {
+      this.handleUniqueError(e, dto.assetCode);
+      throw e;
+    }
   }
 
-  update(id: string, dto: UpdateEquipmentDto): Equipment {
-    const current = this.findOne(id);
-    const updated: Equipment = {
-      ...current,
-      ...dto,
-    };
+  async update(id: number, dto: UpdateEquipmentDto) {
+    try {
+      return await this.prisma.equipment.update({
+        where: { id },
+        data: dto,
+      });
+    } catch (e) {
+      if (
+        e instanceof Prisma.PrismaClientKnownRequestError &&
+        e.code === 'P2025'
+      ) {
+        throw new NotFoundException(`ไม่พบอุปกรณ์ id: ${id}`);
+      }
+      this.handleUniqueError(e, dto.assetCode);
+      throw e;
+    }
+  }
 
-    if (updated.status === 'repair' && updated.pricePerDay !== 0) {
+  async remove(id: number) {
+    await this.findOne(id);
+    await this.prisma.equipment.delete({ where: { id } });
+    return { deleted: true, id };
+  }
+
+  async borrow(id: number) {
+    const { count } = await this.prisma.equipment.updateMany({
+      where: { id, stock: { gt: 0 } },
+      data: { stock: { decrement: 1 } },
+    });
+
+    if (count === 0) {
+      const equipment = await this.findOne(id);
       throw new BadRequestException({
-        message: 'Validation failed',
+        message: 'ไม่สามารถยืมอุปกรณ์ได้',
         errors: [
           {
-            field: 'pricePerDay',
-            message: 'ค่า pricePerDay ต้องเป็น 0 เท่านั้น',
+            field: 'stock',
+            message: `อุปกรณ์ "${equipment.name}" มี stock เป็น 0 จึงไม่สามารถยืมได้`,
           },
         ],
       });
     }
 
-    this.equipments = this.equipments.map((item) =>
-      item.id === id ? updated : item,
-    );
-    return updated;
+    return this.findOne(id);
   }
 
-  remove(id: string): { deleted: boolean; id: string } {
-    this.findOne(id);
-    this.equipments = this.equipments.filter((item) => item.id !== id);
-    return { deleted: true, id };
+  private handleUniqueError(e: unknown, assetCode?: string): void {
+    if (
+      e instanceof Prisma.PrismaClientKnownRequestError &&
+      e.code === 'P2002'
+    ) {
+      throw new ConflictException({
+        message: 'ข้อมูลซ้ำ',
+        errors: [
+          {
+            field: 'assetCode',
+            message: `assetCode "${assetCode ?? ''}" ถูกใช้งานแล้ว`,
+          },
+        ],
+      });
+    }
   }
 }

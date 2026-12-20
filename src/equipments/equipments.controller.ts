@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -39,7 +40,7 @@ export class EquipmentsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.equipmentsService.findOne(id);
   }
 
@@ -51,9 +52,14 @@ export class EquipmentsController {
     return this.equipmentsService.create(dto);
   }
 
+  @Post(':id/borrow')
+  borrow(@Param('id', ParseIntPipe) id: number) {
+    return this.equipmentsService.borrow(id);
+  }
+
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body(new ZodValidationPipe(UpdateEquipmentSchema))
     dto: UpdateEquipmentDto,
   ) {
@@ -61,7 +67,7 @@ export class EquipmentsController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id', ParseIntPipe) id: number) {
     return this.equipmentsService.remove(id);
   }
 }

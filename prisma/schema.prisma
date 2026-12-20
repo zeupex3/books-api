@@ -31,3 +31,12 @@ model Menu {
 
   @@map("menus")
 }
+
+model Equipment {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(120)
+  assetCode   String  @unique @db.VarChar(20)
+  category    String  @db.VarChar(30)
+  pricePerDay Decimal @db.Decimal(10, 2)
+  stock       Int     @default(0)
+}

@@ -1,77 +1,43 @@
 import { z } from 'zod';
 
-export const EQUIPMENT_CATEGORIES = [
-  'camera',
-  'laptop',
-  'sensor',
-  'projector',
-] as const;
-export type EquipmentCategory = (typeof EQUIPMENT_CATEGORIES)[number];
-
-export const EQUIPMENT_STATUSES = ['available', 'borrowed', 'repair'] as const;
-export type EquipmentStatus = (typeof EQUIPMENT_STATUSES)[number];
-
-// Schema หลักสำหรับฟิลด์ของอุปกรณ์ (รองรับ Zod v4)
 const BaseEquipmentSchema = z.object({
   name: z
     .string({ error: 'กรุณาระบุชื่ออุปกรณ์' })
     .trim()
-    .min(1, 'name ต้องมีความยาวอย่างน้อย 1 อักขระ')
+    .min(1, 'name ห้ามว่าง')
     .max(120, 'name ต้องมีความยาวไม่เกิน 120 อักขระ'),
-  category: z.enum(EQUIPMENT_CATEGORIES, {
-    error: `category ต้องเป็นหนึ่งใน: ${EQUIPMENT_CATEGORIES.join(', ')}`,
-  }),
-  status: z.enum(EQUIPMENT_STATUSES, {
-    error: `status ต้องเป็นหนึ่งใน: ${EQUIPMENT_STATUSES.join(', ')}`,
-  }),
+  assetCode: z
+    .string({ error: 'กรุณาระบุ assetCode' })
+    .trim()
+    .min(1, 'assetCode ห้ามว่าง')
+    .max(20, 'assetCode ต้องมีความยาวไม่เกิน 20 อักขระ'),
+  category: z
+    .string({ error: 'กรุณาระบุ category' })
+    .trim()
+    .min(1, 'category ห้ามว่าง')
+    .max(30, 'category ต้องมีความยาวไม่เกิน 30 อักขระ'),
   pricePerDay: z
     .number({ error: 'pricePerDay ต้องเป็นตัวเลข' })
-    .int('pricePerDay ต้องเป็นจำนวนเต็ม')
-    .min(0, 'pricePerDay ต้องมีค่าตั้งแต่ 0 ขึ้นไป')
-    .max(5000, 'pricePerDay ต้องมีค่าไม่เกิน 5,000'),
-  year: z
-    .number({ error: 'year ต้องเป็นตัวเลข' })
-    .int('year ต้องเป็นจำนวนเต็ม')
-    .min(2550, 'year ต้องมีค่าตั้งแต่ 2550 ขึ้นไป')
-    .max(2569, 'year ต้องมีค่าไม่เกิน 2569'),
+    .min(0, 'pricePerDay ต้องไม่ติดลบ')
+    .multipleOf(0.01, 'pricePerDay ต้องมีทศนิยมไม่เกิน 2 ตำแหน่ง'),
+  stock: z
+    .number({ error: 'stock ต้องเป็นตัวเลข' })
+    .int('stock ต้องเป็นจำนวนเต็ม')
+    .min(0, 'stock ต้องไม่ติดลบ'),
 });
 
-// 1. Schema สำหรับสร้างข้อมูล (POST) พร้อมกฎข้ามเขตข้อมูล (.refine)
-export const CreateEquipmentSchema = BaseEquipmentSchema.refine(
-  (data) => !(data.status === 'repair' && data.pricePerDay !== 0),
-  {
-    message: 'ค่า pricePerDay ต้องเป็น 0 เท่านั้น',
-    path: ['pricePerDay'],
-  },
-);
+export const CreateEquipmentSchema = BaseEquipmentSchema;
 export type CreateEquipmentDto = z.infer<typeof CreateEquipmentSchema>;
 
-// 2. Schema สำหรับแก้ไขข้อมูลบางส่วน (PATCH)
-export const UpdateEquipmentSchema = BaseEquipmentSchema.partial().refine(
-  (data) => {
-    if (data.status === 'repair' && data.pricePerDay !== undefined) {
-      return data.pricePerDay === 0;
-    }
-    return true;
-  },
-  {
-    message: "หาก status เป็น 'repair' ค่า pricePerDay ต้องเป็น 0 เท่านั้น",
-    path: ['pricePerDay'],
-  },
-);
+export const UpdateEquipmentSchema = BaseEquipmentSchema.partial();
 export type UpdateEquipmentDto = z.infer<typeof UpdateEquipmentSchema>;
 
-// 3. Schema สำหรับ Query String (GET /v1/equipments)
 const emptyToUndefined = (val: unknown) => (val === '' ? undefined : val);
 
 export const EquipmentQuerySchema = z.object({
   category: z.preprocess(
     emptyToUndefined,
-    z
-      .enum(EQUIPMENT_CATEGORIES, {
-        error: `category ต้องเป็นหนึ่งใน: ${EQUIPMENT_CATEGORIES.join(', ')}`,
-      })
-      .optional(),
+    z.string().trim().max(30, 'category ต้องมีความยาวไม่เกิน 30 อักขระ').optional(),
   ),
   page: z.preprocess(
     emptyToUndefined,

@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type Book = Prisma.BookModel
+/**
+ * Model Menu
+ * 
+ */
+export type Menu = Prisma.MenuModel
+/**
+ * Model Equipment
+ * 
+ */
+export type Equipment = Prisma.EquipmentModel
