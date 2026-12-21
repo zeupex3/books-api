@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3000/v1/restaurants
+ 
+### หนึ่ง  หน้าแรก ยี่สิบรายการ
+GET {{baseUrl}}?page=1&limit=20
+ 
+### สอง  เกินจำนวนสูงสุดต่อหน้า  ผลที่คาดคือ 400
+GET {{baseUrl}}?page=1&limit=5000
