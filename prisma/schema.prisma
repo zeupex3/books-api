@@ -91,6 +91,10 @@ model Restaurant {
   email          String?              @db.VarChar(200)
   website        String?              @db.VarChar(255)
   facebook       String?              @db.VarChar(255)
+  line           String?              @db.VarChar(255)
+  instagram      String?              @db.VarChar(255)
+  tiktok         String?              @db.VarChar(255)
+  youtube        String?              @db.VarChar(255)
   highlight      String?              @db.VarChar(255)
   recommendFood  String?              @db.Text
   openingNote    String?              @db.Text

@@ -53,6 +53,10 @@ export type RestaurantMinAggregateOutputType = {
   email: string | null
   website: string | null
   facebook: string | null
+  line: string | null
+  instagram: string | null
+  tiktok: string | null
+  youtube: string | null
   highlight: string | null
   recommendFood: string | null
   openingNote: string | null
@@ -75,6 +79,10 @@ export type RestaurantMaxAggregateOutputType = {
   email: string | null
   website: string | null
   facebook: string | null
+  line: string | null
+  instagram: string | null
+  tiktok: string | null
+  youtube: string | null
   highlight: string | null
   recommendFood: string | null
   openingNote: string | null
@@ -97,6 +105,10 @@ export type RestaurantCountAggregateOutputType = {
   email: number
   website: number
   facebook: number
+  line: number
+  instagram: number
+  tiktok: number
+  youtube: number
   highlight: number
   recommendFood: number
   openingNote: number
@@ -135,6 +147,10 @@ export type RestaurantMinAggregateInputType = {
   email?: true
   website?: true
   facebook?: true
+  line?: true
+  instagram?: true
+  tiktok?: true
+  youtube?: true
   highlight?: true
   recommendFood?: true
   openingNote?: true
@@ -157,6 +173,10 @@ export type RestaurantMaxAggregateInputType = {
   email?: true
   website?: true
   facebook?: true
+  line?: true
+  instagram?: true
+  tiktok?: true
+  youtube?: true
   highlight?: true
   recommendFood?: true
   openingNote?: true
@@ -179,6 +199,10 @@ export type RestaurantCountAggregateInputType = {
   email?: true
   website?: true
   facebook?: true
+  line?: true
+  instagram?: true
+  tiktok?: true
+  youtube?: true
   highlight?: true
   recommendFood?: true
   openingNote?: true
@@ -288,6 +312,10 @@ export type RestaurantGroupByOutputType = {
   email: string | null
   website: string | null
   facebook: string | null
+  line: string | null
+  instagram: string | null
+  tiktok: string | null
+  youtube: string | null
   highlight: string | null
   recommendFood: string | null
   openingNote: string | null
@@ -333,6 +361,10 @@ export type RestaurantWhereInput = {
   email?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   website?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   facebook?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  line?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  instagram?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  tiktok?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  youtube?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   highlight?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   recommendFood?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   openingNote?: Prisma.StringNullableFilter<"Restaurant"> | string | null
@@ -358,6 +390,10 @@ export type RestaurantOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   facebook?: Prisma.SortOrderInput | Prisma.SortOrder
+  line?: Prisma.SortOrderInput | Prisma.SortOrder
+  instagram?: Prisma.SortOrderInput | Prisma.SortOrder
+  tiktok?: Prisma.SortOrderInput | Prisma.SortOrder
+  youtube?: Prisma.SortOrderInput | Prisma.SortOrder
   highlight?: Prisma.SortOrderInput | Prisma.SortOrder
   recommendFood?: Prisma.SortOrderInput | Prisma.SortOrder
   openingNote?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -387,6 +423,10 @@ export type RestaurantWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   website?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   facebook?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  line?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  instagram?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  tiktok?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  youtube?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   highlight?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   recommendFood?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   openingNote?: Prisma.StringNullableFilter<"Restaurant"> | string | null
@@ -412,6 +452,10 @@ export type RestaurantOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   facebook?: Prisma.SortOrderInput | Prisma.SortOrder
+  line?: Prisma.SortOrderInput | Prisma.SortOrder
+  instagram?: Prisma.SortOrderInput | Prisma.SortOrder
+  tiktok?: Prisma.SortOrderInput | Prisma.SortOrder
+  youtube?: Prisma.SortOrderInput | Prisma.SortOrder
   highlight?: Prisma.SortOrderInput | Prisma.SortOrder
   recommendFood?: Prisma.SortOrderInput | Prisma.SortOrder
   openingNote?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -442,6 +486,10 @@ export type RestaurantScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   website?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   facebook?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+  line?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+  instagram?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+  tiktok?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+  youtube?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   highlight?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   recommendFood?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   openingNote?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
@@ -463,6 +511,10 @@ export type RestaurantCreateInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -487,6 +539,10 @@ export type RestaurantUncheckedCreateInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -510,6 +566,10 @@ export type RestaurantUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -534,6 +594,10 @@ export type RestaurantUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -558,6 +622,10 @@ export type RestaurantCreateManyInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -579,6 +647,10 @@ export type RestaurantUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -600,6 +672,10 @@ export type RestaurantUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -638,6 +714,10 @@ export type RestaurantCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
   facebook?: Prisma.SortOrder
+  line?: Prisma.SortOrder
+  instagram?: Prisma.SortOrder
+  tiktok?: Prisma.SortOrder
+  youtube?: Prisma.SortOrder
   highlight?: Prisma.SortOrder
   recommendFood?: Prisma.SortOrder
   openingNote?: Prisma.SortOrder
@@ -667,6 +747,10 @@ export type RestaurantMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
   facebook?: Prisma.SortOrder
+  line?: Prisma.SortOrder
+  instagram?: Prisma.SortOrder
+  tiktok?: Prisma.SortOrder
+  youtube?: Prisma.SortOrder
   highlight?: Prisma.SortOrder
   recommendFood?: Prisma.SortOrder
   openingNote?: Prisma.SortOrder
@@ -689,6 +773,10 @@ export type RestaurantMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
   facebook?: Prisma.SortOrder
+  line?: Prisma.SortOrder
+  instagram?: Prisma.SortOrder
+  tiktok?: Prisma.SortOrder
+  youtube?: Prisma.SortOrder
   highlight?: Prisma.SortOrder
   recommendFood?: Prisma.SortOrder
   openingNote?: Prisma.SortOrder
@@ -804,6 +892,10 @@ export type RestaurantCreateWithoutDistrictInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -827,6 +919,10 @@ export type RestaurantUncheckedCreateWithoutDistrictInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -879,6 +975,10 @@ export type RestaurantScalarWhereInput = {
   email?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   website?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   facebook?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  line?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  instagram?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  tiktok?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  youtube?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   highlight?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   recommendFood?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   openingNote?: Prisma.StringNullableFilter<"Restaurant"> | string | null
@@ -900,6 +1000,10 @@ export type RestaurantCreateWithoutFoodTypesInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -923,6 +1027,10 @@ export type RestaurantUncheckedCreateWithoutFoodTypesInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -961,6 +1069,10 @@ export type RestaurantUpdateWithoutFoodTypesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -984,6 +1096,10 @@ export type RestaurantUncheckedUpdateWithoutFoodTypesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1006,6 +1122,10 @@ export type RestaurantCreateWithoutMichelinAwardsInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -1029,6 +1149,10 @@ export type RestaurantUncheckedCreateWithoutMichelinAwardsInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -1067,6 +1191,10 @@ export type RestaurantUpdateWithoutMichelinAwardsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1090,6 +1218,10 @@ export type RestaurantUncheckedUpdateWithoutMichelinAwardsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1113,6 +1245,10 @@ export type RestaurantCreateManyDistrictInput = {
   email?: string | null
   website?: string | null
   facebook?: string | null
+  line?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   highlight?: string | null
   recommendFood?: string | null
   openingNote?: string | null
@@ -1133,6 +1269,10 @@ export type RestaurantUpdateWithoutDistrictInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1156,6 +1296,10 @@ export type RestaurantUncheckedUpdateWithoutDistrictInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1179,6 +1323,10 @@ export type RestaurantUncheckedUpdateManyWithoutDistrictInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  line?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tiktok?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  youtube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   highlight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recommendFood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1240,6 +1388,10 @@ export type RestaurantSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   email?: boolean
   website?: boolean
   facebook?: boolean
+  line?: boolean
+  instagram?: boolean
+  tiktok?: boolean
+  youtube?: boolean
   highlight?: boolean
   recommendFood?: boolean
   openingNote?: boolean
@@ -1268,6 +1420,10 @@ export type RestaurantSelectScalar = {
   email?: boolean
   website?: boolean
   facebook?: boolean
+  line?: boolean
+  instagram?: boolean
+  tiktok?: boolean
+  youtube?: boolean
   highlight?: boolean
   recommendFood?: boolean
   openingNote?: boolean
@@ -1277,7 +1433,7 @@ export type RestaurantSelectScalar = {
   createdAt?: boolean
 }
 
-export type RestaurantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tatPlaceId" | "nameTh" | "nameEn" | "address" | "postcode" | "latitude" | "longitude" | "phone" | "email" | "website" | "facebook" | "highlight" | "recommendFood" | "openingNote" | "acceptsCredit" | "acceptsCash" | "districtId" | "createdAt", ExtArgs["result"]["restaurant"]>
+export type RestaurantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tatPlaceId" | "nameTh" | "nameEn" | "address" | "postcode" | "latitude" | "longitude" | "phone" | "email" | "website" | "facebook" | "line" | "instagram" | "tiktok" | "youtube" | "highlight" | "recommendFood" | "openingNote" | "acceptsCredit" | "acceptsCash" | "districtId" | "createdAt", ExtArgs["result"]["restaurant"]>
 export type RestaurantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   district?: boolean | Prisma.DistrictDefaultArgs<ExtArgs>
   foodTypes?: boolean | Prisma.Restaurant$foodTypesArgs<ExtArgs>
@@ -1305,6 +1461,10 @@ export type $RestaurantPayload<ExtArgs extends runtime.Types.Extensions.Internal
     email: string | null
     website: string | null
     facebook: string | null
+    line: string | null
+    instagram: string | null
+    tiktok: string | null
+    youtube: string | null
     highlight: string | null
     recommendFood: string | null
     openingNote: string | null
@@ -1696,6 +1856,10 @@ export interface RestaurantFieldRefs {
   readonly email: Prisma.FieldRef<"Restaurant", 'String'>
   readonly website: Prisma.FieldRef<"Restaurant", 'String'>
   readonly facebook: Prisma.FieldRef<"Restaurant", 'String'>
+  readonly line: Prisma.FieldRef<"Restaurant", 'String'>
+  readonly instagram: Prisma.FieldRef<"Restaurant", 'String'>
+  readonly tiktok: Prisma.FieldRef<"Restaurant", 'String'>
+  readonly youtube: Prisma.FieldRef<"Restaurant", 'String'>
   readonly highlight: Prisma.FieldRef<"Restaurant", 'String'>
   readonly recommendFood: Prisma.FieldRef<"Restaurant", 'String'>
   readonly openingNote: Prisma.FieldRef<"Restaurant", 'String'>

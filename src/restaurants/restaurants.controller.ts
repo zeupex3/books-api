@@ -1,20 +1,30 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
-import {
-  QueryRestaurantsSchema,
-  type QueryRestaurantsDto,
-} from './restaurants.schema.js';
 import { RestaurantsService } from './restaurants.service.js';
+import {
+  QueryRestaurantSchema,
+  RestaurantIdParamSchema,
+  type QueryRestaurantDto,
+  type RestaurantIdParamDto,
+} from './restaurants.schema.js';
 
-@Controller('v1/restaurants')
+@Controller({ path: 'restaurants', version: '1' })
 export class RestaurantsController {
   constructor(private readonly restaurantsService: RestaurantsService) {}
 
   @Get()
   findAll(
-    @Query(new ZodValidationPipe(QueryRestaurantsSchema))
-    query: QueryRestaurantsDto,
+    @Query(new ZodValidationPipe(QueryRestaurantSchema))
+    query: QueryRestaurantDto,
   ) {
     return this.restaurantsService.findAll(query);
+  }
+
+  @Get(':id')
+  findOne(
+    @Param(new ZodValidationPipe(RestaurantIdParamSchema))
+    { id }: RestaurantIdParamDto,
+  ) {
+    return this.restaurantsService.findOne(id);
   }
 }
